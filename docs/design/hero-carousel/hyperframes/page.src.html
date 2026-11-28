@@ -2,13 +2,12 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&display=swap">
 <style>
-/* Layout: a design-review page in the site's own paper and type; each variant is a full-width "hero frame"
-   copied from the live home hero, with the carousel in place of the picture. One look (the site's), by choice. */
+/* Layout: a mock of the Sutras home page (hero, then the ring as a full-width band, then the start of the
+   catalogue), in the site's own paper and type, under a thin bar that switches the two versions. One look, by choice. */
 {{FONTS}}
 :root {
   --paper: #ece9e4; --card: #f6f4f0; --wash: #e5e1db;
-  --ink: #3c586b; --ink2: #4b687b; --slate: #5a7a8f; --muted: #6f8592; --rule: #c9d3d9;
-  --accent: #ee8a70; --accent-ink: #c45a3e;
+  --ink: #3c586b; --ink2: #4b687b; --slate: #5a7a8f; --muted: #6f8592; --rule: #c9d3d9; --accent-ink: #c45a3e;
   --title: "Polyamine", Georgia, serif; --voice: "Restora", Georgia, serif;
   --text: "Bricolage Grotesque", system-ui, sans-serif; --label: "Apfel Grotezk", system-ui, sans-serif;
   color-scheme: light;
@@ -16,137 +15,99 @@
 html { background: var(--paper) }
 body { background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 16px; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px }
-.wrap { max-width: 1180px; margin: 0 auto }
 a { color: inherit }
 :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px }
+.wrap { max-width: 1160px; margin: 0 auto }
 
-.intro { padding-block: 48px 8px; display: grid; gap: 14px; max-width: 46em }
-.eyebrow { font: 500 12px/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); margin: 0 }
-h1 { font: 400 clamp(40px, 6vw, 64px)/1 var(--title); color: var(--slate); margin: 0; letter-spacing: .01em }
-.intro p { margin: 0; color: var(--ink2) }
-.pace { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font: 400 13px/1.3 var(--label); color: var(--muted) }
-.pace button { font: 500 13px/1 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: transparent;
-  border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px; cursor: pointer }
-.pace button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+/* the mock bar: not part of the design */
+.mock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 14px; border-bottom: 1px dashed var(--rule);
+  font: 400 13px/1.35 var(--label); color: var(--muted) }
+.mock strong { font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink) }
+.mock .switch { display: flex; gap: 6px }
+.mock button { font: 500 12.5px/1 var(--label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 4px; padding: 9px 12px; cursor: pointer }
+.mock button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper) }
+.mock .how { flex: 1 1 18em; min-width: 0 }
 
-.variant { margin-top: 56px; display: grid; gap: 14px }
-.vhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; border-top: 1px solid var(--rule); padding-top: 14px }
-.vhead h2 { font: 500 13px/1.2 var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); margin: 0 }
-.vhead p { margin: 0; color: var(--ink2); flex: 1 1 28em; min-width: 0 }
-.verdict { font: 500 12px/1 var(--label); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 3px; background: var(--wash); color: var(--ink) }
-.verdict.yes { background: var(--ink); color: var(--paper) }
-
-/* the hero frame: the live hero's proportions (picture left, name and button right) */
-.frame { background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; overflow: hidden;
-  display: flex; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 80px); padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 56px); min-height: 520px }
-.stagecol { flex: 0 1 640px; min-width: 0; display: grid; gap: 10px; justify-items: center }
-.stage { width: 100%; aspect-ratio: 1 / 1; max-width: 100% }
-.caption { font: 400 13px/1.3 var(--label); color: var(--muted); min-height: 1.3em; text-align: center }
-.ctl { display: flex; gap: 18px; justify-content: center }
-.ctl button { font: 400 13px/1 var(--label); color: var(--slate); background: none; border: 0; padding: 6px 2px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px }
-.ctl button:hover { color: var(--accent-ink) }
-.caption b { font: 300 18px/1.2 var(--voice); color: var(--slate); margin-right: 6px }
-.hero-text { flex: 0 1 400px; min-width: 0 }
-.name { font: 400 clamp(52px, 8vw, 112px)/.95 var(--title); color: var(--slate); margin: 0 }
-.tag { font: 300 clamp(20px, 2.6vw, 32px)/1.15 var(--voice); color: var(--slate); margin: 12px 0 0 }
-.cta { margin: 32px 0 0 }
+/* the live hero, as it is now */
+.hero { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 6vw, 96px); padding-block: clamp(40px, 8vw, 96px) clamp(24px, 4vw, 48px) }
+.hero img { width: min(34vw, 360px); height: auto; mix-blend-mode: multiply; display: block }
+.hero > div { min-width: 0 }
+.name { font: 400 clamp(52px, 8vw, 120px)/.95 var(--title); color: var(--slate); margin: 0 }
+.tag { font: 300 clamp(20px, 2.6vw, 34px)/1.15 var(--voice); color: var(--slate); margin: 12px 0 0 }
+.cta { margin: 30px 0 0 }
 .cta a { display: inline-block; font: 500 14px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--paper); background: var(--ink);
   text-decoration: none; border-radius: 4px; padding: 15px 28px }
 .begin { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 400 13px/1.2 var(--label); color: var(--muted) }
 .begin a { font: 400 16px/1.2 var(--voice); color: var(--ink); text-decoration: none; background: var(--wash); border-radius: 3px; padding: 6px 11px }
 
-/* variant C: the name is the carousel's word, so the frame stacks */
-.frame.stacked { flex-direction: column; gap: 8px; padding-top: 24px }
-.frame.stacked .stagecol { flex: none; width: min(100%, 1080px) }
-.frame.stacked .stage { aspect-ratio: 27 / 15 }
-.frame.stacked .hero-text { text-align: center; flex: none; display: grid; justify-items: center }
-.frame.stacked .tag { margin-top: 0 }
-.frame.stacked .begin { justify-content: center }
+/* the band: the ring, its caption, nothing else */
+.band { margin-top: clamp(16px, 4vw, 48px); display: grid; justify-items: center; gap: 6px }
+.stage { width: 100%; height: clamp(340px, 60vw, 700px); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none }
+.stage.is-dragging { cursor: grabbing }
+.caption { min-height: 2.6em; text-align: center; display: grid; gap: 2px }
+.caption .t { font: 400 clamp(22px, 2.4vw, 28px)/1.1 var(--title); color: var(--slate) }
+.caption .b { font: 300 18px/1.2 var(--voice); color: var(--slate) }
+.hint { font: 400 12.5px/1.3 var(--label); color: var(--muted); margin: 4px 0 0 }
 
 /* the carousel (driver.js) */
 .hfc { position: relative; overflow: hidden }
 .hfc-scaler { position: absolute; left: 0; top: 0; width: 3840px; height: 2160px; transform-origin: 0 0 }
-.hfc-card { position: absolute; left: 0; top: 0; display: block; will-change: transform; background: var(--card);
-  box-shadow: 0 2px 6px rgba(60, 88, 107, .10), 0 30px 60px -30px rgba(60, 88, 107, .30); opacity: 0; transition: opacity .9s ease var(--d) }
-.hfc.is-in .hfc-card { opacity: 1 }
-.hfc.is-still .hfc-card { opacity: 1; transition: none }
-.still .hfc-card { opacity: 1; transition: none }
-.hfc-card img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply }
-.hfc-card.is-front { box-shadow: 0 2px 6px rgba(60, 88, 107, .14), 0 40px 80px -30px rgba(60, 88, 107, .40) }
-.hfc-card:focus-visible { outline: 12px solid var(--accent-ink); outline-offset: 12px }
-.hfc-word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--title); color: var(--slate);
-  line-height: 1; letter-spacing: .01em; white-space: nowrap; pointer-events: none; padding-top: .08em }
-.hfc-word-above { clip-path: inset(0 50% 0 0) }
+.hfc-card { position: absolute; left: 0; top: 0; display: block; will-change: transform; background: var(--card); -webkit-user-drag: none;
+  box-shadow: 0 2px 6px rgba(60, 88, 107, .10), 0 30px 60px -30px rgba(60, 88, 107, .30) }
+.hfc-card img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; pointer-events: none }
+.hfc-card.is-front { box-shadow: 0 2px 8px rgba(60, 88, 107, .18), 0 44px 80px -28px rgba(60, 88, 107, .55) }
+.hfc-card:focus-visible { outline: 10px solid var(--accent-ink); outline-offset: 10px }
+.stage:not(.is-dragging) .hfc-card:hover { box-shadow: 0 2px 6px rgba(60, 88, 107, .16), 0 40px 80px -30px rgba(60, 88, 107, .45) }
 
-.view { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 12px; max-width: 46em }
-.view h2 { font: 400 32px/1 var(--title); color: var(--slate); margin: 0 }
-.view p { margin: 0 }
-.view ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px }
-.credit { margin-top: 40px; font: 400 12.5px/1.45 var(--label); color: var(--muted); max-width: 60em }
+/* the start of the catalogue, as now */
+.shelf-intro { max-width: 34em; margin: clamp(48px, 7vw, 88px) auto 32px; text-align: center; font-size: 1.12em; line-height: 1.5; color: var(--slate) }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); opacity: .55 }
+.shelf img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; mix-blend-mode: multiply }
+.shelf span { display: block; margin-top: 10px; font: 400 1.5em/1.05 var(--title); color: var(--slate) }
 
-@media (max-width: 760px) {
-  .frame { flex-direction: column; gap: 20px; min-height: 0 }
-  .stagecol { width: 100%; flex: none }
-  .frame:not(.stacked) .hero-text { order: -1 }
-  .hero-text { flex: none; text-align: center; display: grid; justify-items: center }
+@media (max-width: 700px) {
+  .hero { flex-direction: column; text-align: center; gap: 18px }
+  .hero img { width: min(70vw, 260px) }
   .begin { justify-content: center }
-  .cta { margin-top: 22px }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .shelf li:nth-child(3) { display: none }
 }
 </style>
 
 <div class="wrap">
-  <header class="intro">
-    <p class="eyebrow">Sutras · a mockup, not on the site</p>
-    <h1>Hero carousel</h1>
-    <p>The HyperFrames “Circle Carousel 3” rebuilt to run in the home hero, in place of the Sesshū picture, with our nine texts. Three versions: the covers, the same ring with each text’s opening page as the card, and the word Sutras woven through the ring. Every card opens its text. The ring stops while the pointer is on it, and each has Previous, Pause and Next.</p>
-    <div class="pace" role="group" aria-label="Pace">
-      <span>Pace</span>
-      <button type="button" id="pace-calm" aria-pressed="true">Calm: one text forward every 6 seconds</button>
-      <button type="button" id="pace-ref" aria-pressed="false">Fast, as HyperFrames designed it</button>
-    </div>
-  </header>
+  <div class="mock">
+    <strong>Mockup</strong>
+    <span class="switch" role="group" aria-label="Version">
+      <button type="button" id="v-a" aria-pressed="true">A · Pictures</button>
+      <button type="button" id="v-b" aria-pressed="false">B · Pictures and names</button>
+    </span>
+    <span class="how">The ring sits between the hero and the catalogue. Nothing here is on the site.</span>
+  </div>
 
-  <section class="variant" aria-labelledby="h-a">
-    <div class="vhead"><h2 id="h-a">A · The covers</h2><p>The ring as HyperFrames designed it, with the nine pictures from the shelf. The text at the front is named beneath.</p><span class="verdict">Second choice</span></div>
-    <div class="frame">
-      <div class="stagecol"><div class="stage" id="stage-a"></div><div class="caption" id="cap-a"></div><div class="ctl" data-for="a"><button type="button" data-act="prev">Previous</button><button type="button" data-act="pause">Pause</button><button type="button" data-act="next">Next</button></div></div>
-      {{HERO_TEXT}}
-    </div>
-  </section>
-
-  <section class="variant" aria-labelledby="h-b">
-    <div class="vhead"><h2 id="h-b">B · Opening pages</h2><p>The same ring, but each card is the opening of the text as it looks on its page: label, title, translator, first lines, a margin note where there is one.</p><span class="verdict yes">Recommended</span></div>
-    <div class="frame">
-      <div class="stagecol"><div class="stage" id="stage-b"></div><div class="caption" id="cap-b"></div><div class="ctl" data-for="b"><button type="button" data-act="prev">Previous</button><button type="button" data-act="pause">Pause</button><button type="button" data-act="next">Next</button></div></div>
-      {{HERO_TEXT}}
+  <section class="hero">
+    <img src="{{IMG}}home-hero-tao.jpg" alt="Ma Yuan’s scholar on a mountain path in spring, under a willow, toned coral." width="454" height="568">
+    <div>
+      <p class="name">Sutras</p>
+      <p class="tag">A library of wisdom texts</p>
+      <p class="cta"><a href="https://sutras.lifeitself.org/#texts" target="_blank" rel="noopener">See the texts</a></p>
+      <p class="begin"><span>Or begin with</span> <a href="https://sutras.lifeitself.org/diamond-red-pine" target="_blank" rel="noopener">The Diamond Sutra</a> <a href="https://sutras.lifeitself.org/dhammapada" target="_blank" rel="noopener">Dhammapada</a> <a href="https://sutras.lifeitself.org/seneca-on-the-shortness-of-life" target="_blank" rel="noopener">Seneca</a></p>
     </div>
   </section>
 
-  <section class="variant" aria-labelledby="h-c">
-    <div class="vhead"><h2 id="h-c">C · The name in the ring</h2><p>From HyperFrames’ text-and-circle carousels: the cards pass behind “Sutras” on the left and in front of it on the right.</p><span class="verdict">Too much</span></div>
-    <div class="frame stacked">
-      <div class="stagecol"><div class="stage" id="stage-c"></div><div class="caption" id="cap-c"></div><div class="ctl" data-for="c"><button type="button" data-act="prev">Previous</button><button type="button" data-act="pause">Pause</button><button type="button" data-act="next">Next</button></div></div>
-      <div class="hero-text">
-        <p class="tag">A library of wisdom texts</p>
-        {{CTA}}
-      </div>
-    </div>
+  <section class="band" aria-label="The texts, as a ring">
+    <div class="stage" id="stage-a"></div>
+    <div class="stage" id="stage-b" hidden></div>
+    <div class="caption" id="caption"><span class="t"></span><span class="b"></span></div>
+    <p class="hint">Drag to turn · click a text to open it</p>
   </section>
 
-  <section class="view">
-    <h2>My view</h2>
-    <p>At HyperFrames’ own pace this is a showreel, built to grab you in six seconds; it fights a site that asks you to slow down. At the calm pace, one card forward every few seconds and resting between, it reads more like turning pages, and the machine-made ring against brush paintings and old type does give the “technical and ancient” contrast you described.</p>
-    <ul>
-      <li><strong>B is the one to try.</strong> The covers alone (A) say little; the page cards show what the site is: a real page, with notes. At hero size the front card’s title and first lines are readable; the cards behind are texture.</li>
-      <li><strong>Calm pace only.</strong> The fast pace is there to compare, not to ship. Under reduced motion the ring stays still and only Previous and Next move it.</li>
-      <li><strong>C is clever but costs the title.</strong> The name becomes part of the animation, and on a phone it is small.</li>
-      <li><strong>On a phone</strong> the name and button come first and the ring follows, about 340 px square. The first lines on the cards are too small to read there; the titles are not.</li>
-      <li><strong>The risk:</strong> the ring is busier than the Sesshū and pulls the eye from the name. Worth seeing live on your own screen before deciding.</li>
-    </ul>
-    <p>If you like B, the next step is to build it into the live hero behind a one-line switch, so it can be turned off again.</p>
-  </section>
-
-  <p class="credit">Carousel geometry and pose maths: HyperFrames by HeyGen (github.com/heygen-com/hyperframes, Apache 2.0), blocks carousel-circle-3 and carousel-text-circle-1; the page driver is ours. Images: see the Sutras credits page.</p>
+  <p class="shelf-intro">A small library of wisdom texts, from Buddhist sutras and Zen poems to the Stoics. Each is made for reading online or offline: a clean page, a short introduction, a link for every passage, notes in the margin and an EPUB to download.</p>
+  <ul class="shelf" aria-hidden="true">
+    <li><img src="{{IMG}}faith-in-mind.jpg" alt=""><span>Faith in Mind</span></li>
+    <li><img src="{{IMG}}shodoka.jpg" alt=""><span>Shodoka</span></li>
+    <li><img src="{{IMG}}gateless-gate-mumonkan.jpg" alt=""><span>The Gateless Gate</span></li>
+  </ul>
 </div>
 
 <script>{{JS}}</script>
@@ -154,43 +115,37 @@ h1 { font: 400 clamp(40px, 6vw, 64px)/1 var(--title); color: var(--slate); margi
 (function () {
   const IMG = "{{IMG}}", CARDS = "{{CARDS}}";
   const T = [
-    ["faith-in-mind", "Faith in Mind", "Zen · a poem"],
-    ["shodoka", "Shodoka", "Zen · a song"],
-    ["gateless-gate-mumonkan", "The Gateless Gate", "Zen · koans"],
-    ["diamond", "The Diamond Sutra", "tr. Thich Nhat Hanh"],
-    ["diamond-red-pine", "The Diamond Sutra", "tr. Red Pine"],
-    ["dhammapada", "Dhammapada", "Early Buddhism · verses"],
-    ["tao-te-ching", "Tao Te Ching", "Taoism · a classic"],
-    ["seneca-on-the-shortness-of-life", "On the Shortness of Life", "Stoicism · an essay"],
-    ["meditations", "Meditations", "Stoicism · a journal"],
+    ["faith-in-mind", "Faith in Mind", "Seng Ts’an"],
+    ["shodoka", "Shodoka", "Yung-chia"],
+    ["gateless-gate-mumonkan", "The Gateless Gate", "Wumen Huikai"],
+    ["diamond", "The Diamond Sutra", "translated by Thich Nhat Hanh"],
+    ["diamond-red-pine", "The Diamond Sutra", "translated by Red Pine"],
+    ["dhammapada", "Dhammapada", "the Buddha"],
+    ["tao-te-ching", "Tao Te Ching", "Laozi"],
+    ["seneca-on-the-shortness-of-life", "On the Shortness of Life", "Seneca"],
+    ["meditations", "Meditations", "Marcus Aurelius"],
   ];
-  const site = "https://sutras.lifeitself.org/";
-  const cards = (base, ext) => T.map(([slug, title, kind]) => ({ src: base + slug + ext, href: site + slug, title, kind, w: 4, h: 5 }));
-  const cap = (id) => (c) => { document.getElementById(id).innerHTML = "<b>" + c.title + "</b>" + c.kind; };
-  const C3 = { speed: 250, spacing: 70, phaseOffset: 0, scaleDepth: 140, scaleMin: 50, depthAngle: -6, moveCarousel: 33.71, rotationFollow: 0 };
-  const ring = [
-    HFCarousel.mount(document.getElementById("stage-a"), { controls: Object.assign({}, C3, { globalScale: 50 }), cards: cards(IMG, ".jpg"), fitBox: 1500, crop: { w: 1900, h: 1900, dy: 30 }, caption: cap("cap-a") }),
-    HFCarousel.mount(document.getElementById("stage-b"), { controls: Object.assign({}, C3, { globalScale: 62 }), cards: cards(CARDS, ".jpg"), fitBox: 1500, crop: { w: 2000, h: 2000, dy: 40 }, caption: cap("cap-b") }),
-    HFCarousel.mount(document.getElementById("stage-c"), { controls: { speed: 40, spacing: 100, phaseOffset: 0, globalScale: 72, scaleDepth: 160, scaleMin: -47, depthAngle: 37, moveCarousel: 42.55, rotationFollow: 0 },
-      cards: cards(IMG, ".jpg"), fitBox: 1500, crop: { w: 2900, h: 1611, dy: 0 }, word: { text: "SUTRAS", size: 560 }, caption: cap("cap-c") }),
-  ];
-  document.querySelectorAll(".ctl").forEach((row) => {
-    const r = ring["abc".indexOf(row.dataset.for)];
-    row.addEventListener("click", (e) => {
-      const act = e.target.dataset && e.target.dataset.act;
-      if (act === "prev") r.step(-1);
-      if (act === "next") r.step(1);
-      if (act === "pause") e.target.textContent = r.toggle() ? "Play" : "Pause";
-    });
-    if (r.paused) row.querySelector('[data-act="pause"]').textContent = "Play";
-  });
-  const btn = { calm: document.getElementById("pace-calm"), reference: document.getElementById("pace-ref") };
-  Object.entries(btn).forEach(([p, b]) => b.addEventListener("click", () => {
-    Object.values(btn).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    ring.forEach((r) => r.setPace(p));
-  }));
-  const q = new URLSearchParams(location.search);
-  if (q.has("t")) { document.documentElement.classList.add("still"); ring.forEach((r) => r.seek(+q.get("t"))); }
-  if (q.get("pace") === "reference") btn.reference.click();
+  const cards = (base) => T.map(([slug, title, by]) => ({ src: base + slug + ".jpg", href: "https://sutras.lifeitself.org/" + slug, title, by, w: 4, h: 5 }));
+  const cap = document.getElementById("caption");
+  const caption = (c) => { cap.children[0].textContent = c.title; cap.children[1].textContent = c.by; };
+  // circle-3's controls, with the cards spread round the whole ring (spacing 100) so the ring keeps its shape as it turns
+  const C3 = { spacing: 100, phaseOffset: 0, scaleDepth: 140, scaleMin: 50, depthAngle: -6, moveCarousel: 0, rotationFollow: 0 };
+  const opts = { fitBox: 1500, crop: { w: 2150, h: 2050, dy: 40 } };
+  const sa = document.getElementById("stage-a"), sb = document.getElementById("stage-b");
+  const ring = {
+    a: HFCarousel.mount(sa, Object.assign({ controls: Object.assign({}, C3, { globalScale: 58 }), cards: cards(IMG), caption: (c) => { if (!sa.hidden) caption(c); } }, opts)),
+    b: HFCarousel.mount(sb, Object.assign({ controls: Object.assign({}, C3, { globalScale: 62 }), cards: cards(CARDS), caption: (c) => { if (!sb.hidden) caption(c); } }, opts)),
+  };
+  window.__ring = ring;
+  const btn = { a: document.getElementById("v-a"), b: document.getElementById("v-b") };
+  function show(v) {
+    sa.hidden = v !== "a"; sb.hidden = v !== "b";
+    btn.a.setAttribute("aria-pressed", String(v === "a")); btn.b.setAttribute("aria-pressed", String(v === "b"));
+    const r = ring[v]; r.pos = r.pos; // re-render so the caption names this ring's front card
+    caption(T.map(([s, t, b]) => ({ title: t, by: b }))[r.front]);
+  }
+  btn.a.addEventListener("click", () => show("a"));
+  btn.b.addEventListener("click", () => show("b"));
+  if (location.hash === "#names") show("b");
 })();
 </script>
