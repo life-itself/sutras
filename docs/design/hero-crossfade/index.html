@@ -15,10 +15,13 @@ h1 { font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing
 figure { margin: 0; display: grid; gap: 10px; min-width: 0 }
 .stage { position: relative; border: 1px solid var(--frame); border-radius: 6px; overflow: hidden; background: #ece9e4 }
 .stage img { display: block; width: 100%; height: auto }
-.stage img + img { position: absolute; inset: 0; animation: cf 20s ease-in-out infinite }
+.stage img + img { position: absolute; inset: 0; animation: cf 18s ease-in-out infinite }
+.breathe .stage img + img { animation: br 16s ease-in-out infinite }
 .paused .stage img + img { animation-play-state: paused }
-/* 0–8s Ma Yuan, 8–10s fade, 10–18s Sesshū, 18–20s fade back */
-@keyframes cf { 0%, 40% { opacity: 0 } 50%, 90% { opacity: 1 } 100% { opacity: 0 } }
+/* rest: 2s Ma Yuan, 7s slow fade, 2s Sesshū, 7s slow fade back */
+@keyframes cf { 0%, 11% { opacity: 0 } 50%, 61% { opacity: 1 } 100% { opacity: 0 } }
+/* breathe: never still, 8s each way */
+@keyframes br { 0% { opacity: 0 } 50% { opacity: 1 } 100% { opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { .stage img + img { animation: none; opacity: 0 } }
 figcaption { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.4 }
 .controls { display: flex; gap: 10px; flex-wrap: wrap }
@@ -29,8 +32,8 @@ ul { margin: 0; padding-left: 1.1em; font-size: 17px; line-height: 1.5; max-widt
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Literata:opsz,wght@7..72,400&display=swap">
 <div class="wrap" id="w">
   <h1>Sutras · home hero · idea</h1>
-  <p class="lede">The hero picture slowly fades from Ma Yuan’s scholar on the path into Sesshū’s splashed-ink landscape, and back: about eight seconds on each, two seconds to change.</p>
-  <div class="controls"><button id="p" type="button">Pause</button></div>
+  <p class="lede">The hero picture slowly fades from Ma Yuan’s scholar on the path into Sesshū’s splashed-ink landscape, and back. Version 2: the change starts after two seconds and takes seven, so for most of the time the two inks are mixed.</p>
+  <div class="controls"><button id="p" type="button">Pause</button><button id="m" type="button" aria-pressed="false">Try “breathe”: no rest, 8s each way</button></div>
   <div class="row">
     <figure><div class="stage"><img src="mayuan-1440.jpg" alt="Home page hero with Ma Yuan's scholar on the path" width="2880" height="1800"><img src="sesshu-1440.jpg" alt="Home page hero with Sesshū's splashed-ink landscape" width="2880" height="1800"></div><figcaption>Desktop, 1440 × 900, rendered from the live CSS and fonts</figcaption></figure>
     <figure class="phone"><div class="stage"><img src="mayuan-390.jpg" alt="Phone hero with Ma Yuan" width="780" height="1688"><img src="sesshu-390.jpg" alt="Phone hero with Sesshū" width="780" height="1688"></div><figcaption>Phone, 390 × 844</figcaption></figure>
@@ -44,4 +47,6 @@ ul { margin: 0; padding-left: 1.1em; font-size: 17px; line-height: 1.5; max-widt
 <script>
 const w = document.getElementById('w'), b = document.getElementById('p');
 b.addEventListener('click', () => { const p = w.classList.toggle('paused'); b.textContent = p ? 'Play' : 'Pause'; });
+const m = document.getElementById('m');
+m.addEventListener('click', () => { const on = w.classList.toggle('breathe'); m.setAttribute('aria-pressed', on); m.textContent = on ? 'Back to “rest”: 2s still, 7s fade' : 'Try “breathe”: no rest, 8s each way'; });
 </script>
