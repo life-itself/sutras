@@ -1,0 +1,113 @@
+<title>Sutras ring v3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&display=swap">
+<style>
+/* Layout: a mock of the Sutras home page: the hero as live, then the ring as a band (v1's square framing and
+   card size, v2's handling), then the start of the catalogue. The site's paper and type; one look, by choice. */
+{{FONTS}}
+:root {
+  --paper: #ece9e4; --card: #f6f4f0; --wash: #e5e1db;
+  --ink: #3c586b; --ink2: #4b687b; --slate: #5a7a8f; --muted: #6f8592; --rule: #c9d3d9; --accent-ink: #c45a3e;
+  --title: "Polyamine", Georgia, serif; --voice: "Restora", Georgia, serif;
+  --text: "Bricolage Grotesque", system-ui, sans-serif; --label: "Apfel Grotezk", system-ui, sans-serif;
+  color-scheme: light;
+}
+html { background: var(--paper) }
+body { background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px }
+a { color: inherit }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px }
+.wrap { max-width: 1160px; margin: 0 auto }
+
+
+/* the live hero, as it is now */
+.hero { display: flex; align-items: center; justify-content: center; gap: clamp(28px, 6vw, 96px); padding-block: clamp(40px, 8vw, 96px) clamp(24px, 4vw, 48px) }
+.hero img { width: min(34vw, 360px); height: auto; mix-blend-mode: multiply; display: block }
+.hero > div { min-width: 0 }
+.name { font: 400 clamp(52px, 8vw, 120px)/.95 var(--title); color: var(--slate); margin: 0 }
+.tag { font: 300 clamp(20px, 2.6vw, 34px)/1.15 var(--voice); color: var(--slate); margin: 12px 0 0 }
+.cta { margin: 30px 0 0 }
+.cta a { display: inline-block; font: 500 14px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--paper); background: var(--ink);
+  text-decoration: none; border-radius: 4px; padding: 15px 28px }
+.begin { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 400 13px/1.2 var(--label); color: var(--muted) }
+.begin a { font: 400 16px/1.2 var(--voice); color: var(--ink); text-decoration: none; background: var(--wash); border-radius: 3px; padding: 6px 11px }
+
+/* the band: the ring, its caption, nothing else */
+.band { margin-top: clamp(16px, 4vw, 48px); display: grid; justify-items: center; gap: 4px }
+.stage { width: min(100%, 640px); aspect-ratio: 1 / 1; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none }
+.stage.is-dragging { cursor: grabbing }
+.caption { margin: 0; min-height: 1.4em; text-align: center; font: 300 18px/1.3 var(--voice); color: var(--slate) }
+.caption .sep { color: var(--muted) }
+
+/* the carousel (driver.js) */
+.hfc { position: relative; overflow: hidden }
+.hfc-scaler { position: absolute; left: 0; top: 0; width: 3840px; height: 2160px; transform-origin: 0 0 }
+.hfc-card { position: absolute; left: 0; top: 0; display: block; will-change: transform; background: var(--card); -webkit-user-drag: none;
+  box-shadow: 0 2px 6px rgba(60, 88, 107, .10), 0 30px 60px -30px rgba(60, 88, 107, .30) }
+.hfc-card img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; pointer-events: none }
+.hfc-card.is-front { box-shadow: 0 2px 8px rgba(60, 88, 107, .18), 0 44px 80px -28px rgba(60, 88, 107, .55) }
+.hfc-card:focus-visible { outline: 10px solid var(--accent-ink); outline-offset: 10px }
+.stage:not(.is-dragging) .hfc-card:hover { box-shadow: 0 2px 6px rgba(60, 88, 107, .16), 0 40px 80px -30px rgba(60, 88, 107, .45) }
+
+/* the start of the catalogue, as now */
+.shelf-intro { max-width: 34em; margin: clamp(48px, 7vw, 88px) auto 32px; text-align: center; font-size: 1.12em; line-height: 1.5; color: var(--slate) }
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); opacity: .55 }
+.shelf img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; mix-blend-mode: multiply }
+.shelf span { display: block; margin-top: 10px; font: 400 1.5em/1.05 var(--title); color: var(--slate) }
+
+@media (max-width: 700px) {
+  .hero { flex-direction: column; text-align: center; gap: 18px }
+  .hero img { width: min(70vw, 260px) }
+  .begin { justify-content: center }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .shelf li:nth-child(3) { display: none }
+}
+</style>
+
+<div class="wrap">
+
+  <section class="hero">
+    <img src="{{IMG}}home-hero-tao.jpg" alt="Ma Yuan’s scholar on a mountain path in spring, under a willow, toned coral." width="454" height="568">
+    <div>
+      <p class="name">Sutras</p>
+      <p class="tag">A library of wisdom texts</p>
+      <p class="cta"><a href="https://sutras.lifeitself.org/#texts" target="_blank" rel="noopener">Browse the library</a></p>
+    </div>
+  </section>
+
+  <section class="band" aria-label="The texts">
+    <div class="stage" id="stage"></div>
+    <p class="caption" id="caption"><span class="t"></span><span class="sep" aria-hidden="true"> · </span><span class="b"></span></p>
+  </section>
+
+  <p class="shelf-intro">A small library of wisdom texts, from Buddhist sutras and Zen poems to the Stoics. Each is made for reading online or offline: a clean page, a short introduction, a link for every passage, notes in the margin and an EPUB to download.</p>
+  <ul class="shelf" aria-hidden="true">
+    <li><img src="{{IMG}}faith-in-mind.jpg" alt=""><span>Faith in Mind</span></li>
+    <li><img src="{{IMG}}shodoka.jpg" alt=""><span>Shodoka</span></li>
+    <li><img src="{{IMG}}gateless-gate-mumonkan.jpg" alt=""><span>The Gateless Gate</span></li>
+  </ul>
+</div>
+
+<script>{{JS}}</script>
+<script>
+(function () {
+  const IMG = "{{IMG}}", CARDS = "{{CARDS}}";
+  const T = [
+    ["faith-in-mind", "Faith in Mind", "Seng Ts’an"],
+    ["shodoka", "Shodoka", "Yung-chia"],
+    ["gateless-gate-mumonkan", "The Gateless Gate", "Wumen Huikai"],
+    ["diamond", "The Diamond Sutra", "translated by Thich Nhat Hanh"],
+    ["diamond-red-pine", "The Diamond Sutra", "translated by Red Pine"],
+    ["dhammapada", "Dhammapada", "the Buddha"],
+    ["tao-te-ching", "Tao Te Ching", "Laozi"],
+    ["seneca-on-the-shortness-of-life", "On the Shortness of Life", "Seneca"],
+    ["meditations", "Meditations", "Marcus Aurelius"],
+  ];
+  const cards = (base) => T.map(([slug, title, by]) => ({ src: base + slug + ".jpg", href: "https://sutras.lifeitself.org/" + slug, title, by, w: 4, h: 5 }));
+  const cap = document.getElementById("caption");
+  const caption = (c) => { cap.querySelector(".t").textContent = c.title; cap.querySelector(".b").textContent = c.by; };
+  // v1's version B exactly: circle-3's controls (spacing 70, size by depth 140/50, depth angle -6), card scale 62, crop 2000 square
+  const C3 = { spacing: 70, phaseOffset: 0, scaleDepth: 140, scaleMin: 50, depthAngle: -6, moveCarousel: 33.71, rotationFollow: 0, globalScale: 62 };
+  window.__ring = { a: HFCarousel.mount(document.getElementById("stage"), { controls: C3, cards: cards(CARDS), fitBox: 1500, crop: { w: 2000, h: 2000, dy: 40 }, caption }) };
+})();
+</script>
