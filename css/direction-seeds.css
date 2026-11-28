@@ -148,22 +148,24 @@
 .rs[data-rs-theme="personal"] { --nt-hl: rgba(238, 138, 112, .16); --nt-hl-active: rgba(238, 138, 112, .32) }
 
 /* ---- home: the picture beside the name, then the first lines, the intro, the shelf (README.md, .rs-home) ---- */
-/* the hero fills the first screen under the navbar, picture and name centred as a pair; a quiet cue at the foot points to the shelf */
-.sd-hero { position: relative; box-sizing: border-box; min-height: calc(100svh - var(--navbar-height, 4rem)); display: flex; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 96px); max-width: 1160px; margin: 0 auto; padding: clamp(24px, 4vh, 48px) 20px clamp(72px, 10vh, 104px); color: var(--sd-slate) }
-.sd-hero img { display: block; height: min(64svh, 620px); width: auto; max-width: 42vw; object-fit: contain; mix-blend-mode: multiply }
+/* the hero fills the first screen under the navbar, picture and name centred as a pair (the picture is cropped to its ink, home-hero.jpg);
+   one quiet text link to the shelf, Emergence-style, and a smaller line suggesting where to begin */
+html:has(.sd-hero) { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html:has(.sd-hero) { scroll-behavior: auto } }
+.sd-hero { box-sizing: border-box; min-height: calc(100svh - var(--navbar-height, 4rem)); display: flex; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 96px); max-width: 1160px; margin: 0 auto; padding: clamp(24px, 5vh, 56px) 20px; color: var(--sd-slate) }
+.sd-hero img { display: block; height: min(56svh, 520px); width: auto; max-width: 38vw; object-fit: contain; mix-blend-mode: multiply }
+.sd-hero > div { margin-top: -4vh }
 .sd-hero .sd-name { font-family: var(--sd-title); font-weight: 400; font-size: clamp(56px, 9vw, 132px); line-height: .95; margin: 0; color: var(--sd-slate) }
 .sd-hero .sd-tag { font-family: var(--sd-voice); font-weight: 300; font-size: clamp(22px, 2.8vw, 36px); line-height: 1.15; margin: 14px 0 0 }
-.sd-hero .sd-start { margin: clamp(28px, 5vh, 48px) 0 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start }
-.sd-hero a.sd-start-link { font-family: var(--sd-label); font-size: 15px; letter-spacing: .02em; color: var(--sd-accent-ink); text-decoration: none; border: 1px solid var(--sd-hair); border-radius: 999px; padding: 10px 20px; transition: background .2s ease, border-color .2s ease }
-.sd-hero a.sd-start-link:hover { background: var(--sd-wash); border-color: var(--sd-accent) }
-.sd-hero .sd-start-note { font-family: var(--sd-label); font-size: 13px; color: var(--sd-muted); padding-left: 21px }
-.sd-hero a.sd-down { position: absolute; left: 50%; bottom: clamp(16px, 3vh, 32px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: var(--sd-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--sd-muted); text-decoration: none }
-.sd-hero a.sd-down span { font-size: 16px; animation: sd-nudge 2.4s ease-in-out infinite }
-.sd-hero a.sd-down:hover { color: var(--sd-accent-ink) }
-@keyframes sd-nudge { 0%, 60%, 100% { transform: translateY(0) } 30% { transform: translateY(4px) } }
-@media (prefers-reduced-motion: reduce) { .sd-hero a.sd-down span { animation: none } }
+.sd-hero .sd-cta { margin: clamp(28px, 5vh, 44px) 0 0 }
+.sd-hero .sd-cta a { font-family: var(--sd-label); font-weight: 500; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--sd-ink); text-decoration: none; border-bottom: 1px solid var(--sd-rule); padding-bottom: 4px; transition: color .2s ease, border-color .2s ease }
+.sd-hero .sd-cta a::after { content: " \2193"; letter-spacing: 0 }
+.sd-hero .sd-cta a:hover { color: var(--sd-accent-ink); border-color: var(--sd-accent) }
+.sd-hero .sd-begin { margin: 14px 0 0; font-family: var(--sd-voice); font-weight: 300; font-size: 17px; line-height: 1.4; color: var(--sd-muted) }
+.sd-hero .sd-begin a { color: var(--sd-ink2); text-decoration: none; border-bottom: 1px solid transparent }
+.sd-hero .sd-begin a:hover { border-color: var(--sd-hair) }
 #texts { scroll-margin-top: calc(var(--navbar-height, 4rem) + 24px) }
-@media (max-width: 700px) { .sd-hero { flex-direction: column; gap: 16px; text-align: center; padding-top: 16px } .sd-hero img { height: auto; max-height: 40svh; max-width: 260px } .sd-hero .sd-start { align-items: center; margin-top: 24px } .sd-hero .sd-start-note { padding-left: 0 } }
+@media (max-width: 700px) { .sd-hero { flex-direction: column; gap: 16px; text-align: center } .sd-hero > div { margin-top: 0 } .sd-hero img { height: auto; max-height: 36svh; max-width: 280px } .sd-hero .sd-cta { margin-top: 24px } .sd-hero .sd-begin { font-size: 16px; max-width: 18em; margin-inline: auto } }
 .rs-home .rs-head .rs-wrap { grid-template-columns: minmax(0, 1fr) !important; max-width: 1120px !important; justify-content: stretch }
 .rs.rs-home[data-rs-theme="personal"] .rs-head .rs-head-text { grid-column: 1 !important; max-width: none; justify-items: center }
 .rs-home .rs-head .rs-kicker { display: none }

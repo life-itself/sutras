@@ -5,6 +5,7 @@ One open-licence image per text, shown above its title (direction A, decision 00
 | Text | File | Image | Source | Licence | Why |
 |---|---|---|---|---|---|
 | Faith in Mind | faith-in-mind.jpg | Sesshū Tōyō, *Haboku Sansui* (splashed-ink landscape), 1495, Tokyo National Museum | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sesshu_-_Haboku-Sansui.jpg) | Public domain | A Zen painter's mountain in a few strokes, most of the paper empty: the poem's own economy. Rufus: "i like sesshu." |
+| Home page | home-hero.jpg | The same Sesshū, cropped to its ink (top 500px of empty paper removed) so the picture and the name sit level | as above | Public domain | The site's picture beside its name. |
 | Shodoka | shodoka.jpg | Sengai Gibon, *Circle, Triangle, Square*, Edo period | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sengai_3.jpg) | Public domain | A Zen monk's brush joke about form, for the Song of Enlightenment. |
 | The Gateless Gate | gateless-gate-mumonkan.jpg | Hakuin Ekaku, *Virtue* (悳), 18th c., Metropolitan Museum of Art (detail) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%AD%97%E3%80%8C%E6%82%B3%E3%80%8D-Virtue_MET_DP700749.jpg) | CC0 | One character the size of a body, by the master who revived koan practice. |
 | The Diamond Sutra (Thich Nhat Hanh) | diamond.jpg | The Diamond Sutra of 868, frontispiece (detail), British Library Or.8210/P.2 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jingangjing.jpg) | Public domain | The oldest dated printed book is this text. |

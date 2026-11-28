@@ -5,7 +5,7 @@ layout: plain
 syntaxMode: md
 ---
 
-<div class="sd-hero"><img src="/assets/images/faith-in-mind.jpg" alt="Sesshū’s splashed-ink landscape: a few strokes of trees and rock, most of the paper empty, toned coral." width="800" height="1237"><div><p class="sd-name">Sutras</p><p class="sd-tag">a library of wisdom texts</p><p class="sd-start"><a class="sd-start-link" href="/faith-in-mind">Start with <em>Faith in Mind</em></a><span class="sd-start-note">a Zen poem, ten minutes</span></p></div><a class="sd-down" href="#texts">The texts<span aria-hidden="true">↓</span></a></div>
+<div class="sd-hero"><img src="/assets/images/home-hero.jpg" alt="Sesshū’s splashed-ink landscape: a few strokes of trees and rock on empty paper, toned coral." width="800" height="737"><div><p class="sd-name">Sutras</p><p class="sd-tag">a library of wisdom texts</p><p class="sd-cta"><a href="#texts">See the texts</a></p><p class="sd-begin">Or begin with <a href="/diamond-red-pine">the Diamond Sutra</a>, <a href="/dhammapada">the Dhammapada</a> or <a href="/seneca-on-the-shortness-of-life">Seneca</a></p></div></div>
 <div class="rs rs-home" data-rs-theme="personal" data-rs-rail="off" data-rs-dropcap="off">
 <header class="rs-head"><div class="rs-wrap"><div class="rs-head-text">
 <p class="rs-lead"><span>There is the leisurely one,</span> <span>Walking the Tao, beyond philosophy,</span></p>
