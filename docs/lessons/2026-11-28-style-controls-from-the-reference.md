@@ -5,3 +5,5 @@ On 2026-11-28 the home hero got a call to action styled as a rounded outlined pi
 - Before adding any new control (button, link, cue), look at how the reference site does that control and copy it.
 - The main call to action is the obvious next step ("See the texts"); suggestions of where to begin are a quiet second line with a few options, not the headline.
 - Don't pick favourites for the reader without Rufus: offer two or three.
+
+Second pass the same day: the fix overcorrected into a tiny underlined text link that was weaker than the line below it. The primary action must be the most prominent thing after the title; links must look clickable. Emergence's /print "Visit store" button (rounded rectangle, tracked caps) was the model actually checked.
