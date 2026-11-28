@@ -1,0 +1,47 @@
+<title>Sutras Hero Crossfade</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: the two real hero renders (desktop, phone) side by side, each a slow crossfade Ma Yuan ⇄ Sesshū; a note under each. */
+:root { --paper: #ece9e4; --ink: #3c586b; --muted: #6f8592; --rule: #c9d3d9; --frame: #d9d4cc;
+  --sans: "Instrument Sans", system-ui, sans-serif; --serif: "Literata", Georgia, serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #1f2427; --ink: #dfe6ea; --muted: #9fb0ba; --rule: #3a4449; --frame: #3a4449; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #1f2427; --ink: #dfe6ea; --muted: #9fb0ba; --rule: #3a4449; --frame: #3a4449; color-scheme: dark }
+body { background: var(--paper); color: var(--ink); font-family: var(--serif); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px }
+h1 { font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 }
+.lede { font-size: 20px; line-height: 1.45; max-width: 40em; margin: 0; text-wrap: pretty }
+.row { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); gap: 32px; align-items: start }
+@media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr) } .phone { max-width: 300px } }
+figure { margin: 0; display: grid; gap: 10px; min-width: 0 }
+.stage { position: relative; border: 1px solid var(--frame); border-radius: 6px; overflow: hidden; background: #ece9e4 }
+.stage img { display: block; width: 100%; height: auto }
+.stage img + img { position: absolute; inset: 0; animation: cf 20s ease-in-out infinite }
+.paused .stage img + img { animation-play-state: paused }
+/* 0–8s Ma Yuan, 8–10s fade, 10–18s Sesshū, 18–20s fade back */
+@keyframes cf { 0%, 40% { opacity: 0 } 50%, 90% { opacity: 1 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .stage img + img { animation: none; opacity: 0 } }
+figcaption { font-family: var(--sans); font-size: 13px; color: var(--muted); line-height: 1.4 }
+.controls { display: flex; gap: 10px; flex-wrap: wrap }
+button { font-family: var(--sans); font-size: 13px; letter-spacing: .06em; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 7px 14px; cursor: pointer }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+ul { margin: 0; padding-left: 1.1em; font-size: 17px; line-height: 1.5; max-width: 44em }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Literata:opsz,wght@7..72,400&display=swap">
+<div class="wrap" id="w">
+  <h1>Sutras · home hero · idea</h1>
+  <p class="lede">The hero picture slowly fades from Ma Yuan’s scholar on the path into Sesshū’s splashed-ink landscape, and back: about eight seconds on each, two seconds to change.</p>
+  <div class="controls"><button id="p" type="button">Pause</button></div>
+  <div class="row">
+    <figure><div class="stage"><img src="mayuan-1440.jpg" alt="Home page hero with Ma Yuan's scholar on the path" width="2880" height="1800"><img src="sesshu-1440.jpg" alt="Home page hero with Sesshū's splashed-ink landscape" width="2880" height="1800"></div><figcaption>Desktop, 1440 × 900, rendered from the live CSS and fonts</figcaption></figure>
+    <figure class="phone"><div class="stage"><img src="mayuan-390.jpg" alt="Phone hero with Ma Yuan" width="780" height="1688"><img src="sesshu-390.jpg" alt="Phone hero with Sesshū" width="780" height="1688"></div><figcaption>Phone, 390 × 844</figcaption></figure>
+  </div>
+  <ul>
+    <li>Both pictures are cropped to the same 4:5 portrait, so only the ink changes; the title, button and layout stay still.</li>
+    <li>Pure CSS, no script: two stacked images, one fading. Readers who ask for reduced motion see Ma Yuan only.</li>
+    <li>It settles the Ma Yuan or Sesshū question by keeping both. It competes with the carousel for the same space, so it is one or the other.</li>
+  </ul>
+</div>
+<script>
+const w = document.getElementById('w'), b = document.getElementById('p');
+b.addEventListener('click', () => { const p = w.classList.toggle('paused'); b.textContent = p ? 'Play' : 'Pause'; });
+</script>
