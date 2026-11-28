@@ -1,5 +1,6 @@
 ---
 title: The Diamond Sutra
+image: /assets/images/diamond.jpg
 description: "The Buddha’s dialogue with Subhuti on freeing all beings without holding to any idea of self, beings or teaching, in Thich Nhat Hanh’s translation. All 32 sections, with notes and an EPUB."
 author: "Anonymous (Mahāyāna sutra, presented as the words of the Buddha)"
 translator: Thich Nhat Hanh

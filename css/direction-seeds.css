@@ -152,7 +152,7 @@
    one quiet text link to the shelf, Emergence-style, and a smaller line suggesting where to begin */
 html:has(.sd-hero) { scroll-behavior: smooth }
 @media (prefers-reduced-motion: reduce) { html:has(.sd-hero) { scroll-behavior: auto } }
-.sd-hero { box-sizing: border-box; min-height: calc(100svh - var(--navbar-height, 4rem)); display: flex; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 96px); max-width: 1160px; margin: 0 auto; padding: clamp(24px, 5vh, 56px) 20px; color: var(--sd-slate) }
+.sd-hero { box-sizing: border-box; min-height: calc(100svh - var(--navbar-height, 4rem)); display: flex; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 96px); max-width: 1160px; margin: 0 auto; padding: clamp(12px, 2vh, 24px) 20px clamp(64px, 13vh, 128px); color: var(--sd-slate) }
 .sd-hero img { display: block; height: min(56svh, 520px); width: auto; max-width: 38vw; object-fit: contain; mix-blend-mode: multiply }
 .sd-hero > div { margin-top: -4vh }
 .sd-hero .sd-name { font-family: var(--sd-title); font-weight: 400; font-size: clamp(56px, 9vw, 132px); line-height: .95; margin: 0; color: var(--sd-slate) }

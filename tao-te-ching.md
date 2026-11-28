@@ -1,5 +1,6 @@
 ---
 title: Tao Te Ching
+image: /assets/images/tao-te-ching.jpg
 description: "The Tao Te Ching in 81 short chapters, in James Legge’s 1891 translation from Project Gutenberg, with the Chinese text beside each chapter. Complete, with an introduction, notes on the sources and an EPUB. The open translation for now."
 author: "Laozi (attributed; doubtful)"
 translator: James Legge (1891)

@@ -1,5 +1,6 @@
 ---
 title: Dhammapada
+image: /assets/images/dhammapada.jpg
 description: "The Dhammapada: 423 verses attributed to the Buddha in twenty-six chapters, in Thanissaro Bhikkhu’s translation (2011 revised edition). Complete, with the translator’s notes, his introduction and an EPUB."
 author: "Traditionally the Buddha; compiled in the Pāli Canon"
 translator: Thanissaro Bhikkhu

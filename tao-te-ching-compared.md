@@ -1,5 +1,6 @@
 ---
 title: Tao Te Ching, compared
+image: /assets/images/tao-te-ching.jpg
 description: "Five chapters of the Tao Te Ching in five public-domain translations, with short samples of six modern ones, Red Pine’s first. Every quotation checked against a scan or the book. Read with the edition."
 layout: plain
 syntaxMode: md

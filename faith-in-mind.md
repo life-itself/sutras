@@ -1,5 +1,6 @@
 ---
 title: Faith in Mind
+image: /assets/images/faith-in-mind.jpg
 description: "A short Ch’an (Zen) poem on the mind that does not pick and choose, attributed to Seng Ts’an, in Master Sheng-yen’s translation. Complete, with notes and an EPUB."
 author: "Seng Ts’an (attributed; doubtful)"
 translator: Master Sheng-yen, with Paul Kennedy

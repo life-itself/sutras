@@ -1,5 +1,6 @@
 ---
 title: The Diamond Sutra (Red Pine)
+image: /assets/images/diamond-red-pine.jpg
 description: "The Buddha’s dialogue with Subhuti on the perfection of wisdom, in Red Pine’s translation from the Sanskrit. All 32 chapters, with notes and an EPUB."
 author: "Anonymous (Mahāyāna sutra, presented as the words of the Buddha)"
 translator: Red Pine (Bill Porter)

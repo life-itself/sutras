@@ -1,5 +1,6 @@
 ---
 title: On the Shortness of Life
+image: /assets/images/seneca-on-the-shortness-of-life.jpg
 description: "Seneca’s short essay on time: life is long enough, if we stop wasting it. John W. Basore’s 1932 translation, complete, with his notes and an EPUB."
 author: Seneca (Lucius Annaeus Seneca, c. 4 BCE – 65 CE)
 translator: John W. Basore

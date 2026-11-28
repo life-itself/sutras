@@ -1,5 +1,6 @@
 ---
 title: Shodoka
+image: /assets/images/shodoka.jpg
 description: "A long Ch’an (Zen) poem in 64 verses, sung in the first person by someone who has woken up, attributed to Yung-chia (Yoka Genkaku), in the Diamond Sangha version of Robert Aitken and Eido Shimano. Complete, with notes and an EPUB."
 author: "Yung-chia Hsuan-chueh (Yoka Genkaku) (attributed; doubtful)"
 translator: Robert Aitken and Eido Shimano (1960s), revised by Robert Aitken (1991)

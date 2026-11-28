@@ -1,5 +1,6 @@
 ---
 title: The Gateless Gate
+image: /assets/images/gateless-gate-mumonkan.jpg
 description: "The Mumonkan: 48 Zen koans with a comment and a verse on each by the Chinese master Wumen Huikai (Mumon Ekai), 1228, in Katsuki Sekida’s translation, with the Chinese text. Complete, with notes and an EPUB."
 author: "Wumen Huikai (Mumon Ekai, 1183–1260)"
 translator: Katsuki Sekida

@@ -1,5 +1,6 @@
 ---
 title: Meditations
+image: /assets/images/meditations.jpg
 description: "Marcus Aurelius’s notes to himself, written in Greek, probably in the 170s, in Gregory Hays’s translation (2002). Complete, in 12 books, with Hays’s introduction and notes and an EPUB."
 author: Marcus Aurelius (Marcus Aurelius Antoninus, 121–180 CE)
 translator: Gregory Hays
