@@ -6,6 +6,8 @@ syntaxMode: md
 ---
 
 <div class="sd-hero"><figure class="sd-fig"><div class="sd-pics"><img src="/assets/images/home-hero-tao.jpg" alt="Ma Yuan’s scholar on a mountain path in spring, under a willow, toned coral." width="454" height="568"><img class="sd-pic-b" src="/assets/images/home-hero-sesshu.jpg" alt="Sesshū’s splashed-ink landscape: a few strokes of trees and rock, toned coral." width="720" height="900"></div><figcaption><a class="sd-cap-a" href="/tao-te-ching">Tao Te Ching</a><a class="sd-cap-b" href="/faith-in-mind">Faith in Mind</a></figcaption></figure><div><p class="sd-name">Sutras</p><p class="sd-tag">A library of wisdom texts</p><p class="sd-cta"><a href="#texts">Browse the library</a></p></div></div>
+
+<section class="sd-ring" id="texts" aria-label="The texts"><iframe src="/ring.html" title="The texts, on a turning ring" loading="lazy" scrolling="no"></iframe></section>
 <div class="rs rs-home" data-rs-theme="personal" data-rs-rail="off" data-rs-dropcap="off">
 <header class="rs-head"><div class="rs-wrap"><div class="rs-head-text">
 <p class="rs-lead"><span>There is the leisurely one,</span> <span>Walking the Tao, beyond philosophy,</span></p>
@@ -15,7 +17,7 @@ syntaxMode: md
 
 <p class="rs-intro">A small library of wisdom texts, from Buddhist sutras and Zen poems to the Stoics. Each is made for reading online or offline: a clean page, a short introduction, a link for every passage, notes in the margin and an EPUB to download. The library is curated, not complete: each text is here because we value it.</p>
 
-<div class="rs-shelf" id="texts">
+<div class="rs-shelf" id="shelf">
 <ul class="sd-shelf">
 <li><a href="/faith-in-mind"><img class="sd-thumb" src="/assets/images/faith-in-mind.jpg" alt="" width="800" height="1237"><h3>Faith in Mind</h3><span class="sd-kind">Zen · a poem</span><span class="rs-quiet">Seng Ts’an, attributed · translated by Master Sheng-yen with Paul Kennedy · ten minutes</span><span class="sd-line">A poem on the mind that does not pick and choose. The shortest text in the library.</span></a><p class="sd-actions"><a class="sd-read" href="/faith-in-mind" aria-label="Read Faith in Mind">Read</a><a class="sd-epub" href="/downloads/faith-in-mind.epub" aria-label="Download Faith in Mind as an EPUB">EPUB</a></p></li>
 <li><a href="/shodoka"><img class="sd-thumb" src="/assets/images/shodoka.jpg" alt="" width="900" height="533"><h3>Shodoka</h3><span class="sd-kind">Zen · a song</span><span class="rs-quiet">Yung-chia, attributed · translated by Robert Aitken and Eido Shimano · twenty minutes</span><span class="sd-line">Sung in the first person by someone who has woken up and wants you to stop looking elsewhere.</span></a><p class="sd-actions"><a class="sd-read" href="/shodoka" aria-label="Read Shodoka">Read</a><a class="sd-epub" href="/downloads/shodoka.epub" aria-label="Download Shodoka as an EPUB">EPUB</a></p></li>

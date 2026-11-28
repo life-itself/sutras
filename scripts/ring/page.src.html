@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sutras: the texts</title>
+<!-- Built by scripts/ring/build.py from page.src.html, rig.js and driver.js. Don't edit ring.html by hand.
+     Embedded in the home page (README.md) by an iframe: Flowershow doesn't run scripts in .md pages. -->
+<style>
+@font-face { font-family: "Restora"; src: url("/assets/fonts/Restora-ExtraLight.woff2") format("woff2"); font-weight: 100 900; font-display: swap }
+:root { --card: #f6f4f0; --slate: #5a7a8f; --muted: #7c919d; --accent-ink: #c45a3e; color-scheme: light }
+html, body { margin: 0; background: transparent }
+body { height: 100vh; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px }
+/* the ring: a square that fits the frame above the caption */
+.stage { width: min(100vw, calc(100vh - 44px)); aspect-ratio: 1 / 1; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none }
+.stage.is-dragging { cursor: grabbing }
+.caption { margin: 0; height: 44px; line-height: 44px; text-align: center; font: 300 19px/44px "Restora", Georgia, serif; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100vw }
+.caption .sep { color: var(--muted) }
+/* the carousel (driver.js) */
+.hfc { position: relative; overflow: hidden }
+.hfc-scaler { position: absolute; left: 0; top: 0; width: 3840px; height: 2160px; transform-origin: 0 0 }
+.hfc-card { position: absolute; left: 0; top: 0; display: block; will-change: transform; background: var(--card); -webkit-user-drag: none;
+  box-shadow: 0 2px 6px rgba(60, 88, 107, .10), 0 30px 60px -30px rgba(60, 88, 107, .30) }
+.hfc-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none }
+.hfc-card.is-front { box-shadow: 0 2px 8px rgba(60, 88, 107, .18), 0 44px 80px -28px rgba(60, 88, 107, .55) }
+.hfc-card:focus-visible { outline: 10px solid var(--accent-ink); outline-offset: 10px }
+.stage:not(.is-dragging) .hfc-card:hover { box-shadow: 0 2px 6px rgba(60, 88, 107, .16), 0 40px 80px -30px rgba(60, 88, 107, .45) }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<p class="caption" id="caption" aria-live="off"><span class="t"></span><span class="sep" aria-hidden="true"> · </span><span class="b"></span></p>
+<script>{{JS}}</script>
+<script>
+(function () {
+  const T = [
+    ["faith-in-mind", "Faith in Mind", "Seng Ts’an"],
+    ["shodoka", "Shodoka", "Yung-chia"],
+    ["gateless-gate-mumonkan", "The Gateless Gate", "Wumen Huikai"],
+    ["diamond", "The Diamond Sutra", "translated by Thich Nhat Hanh"],
+    ["diamond-red-pine", "The Diamond Sutra", "translated by Red Pine"],
+    ["dhammapada", "Dhammapada", "the Buddha"],
+    ["tao-te-ching", "Tao Te Ching", "Laozi"],
+    ["seneca-on-the-shortness-of-life", "On the Shortness of Life", "Seneca"],
+    ["meditations", "Meditations", "Marcus Aurelius"],
+  ];
+  const cards = T.map(([slug, title, by]) => ({ src: "/assets/images/ring/" + slug + ".jpg", href: "/" + slug, title, by, w: 4, h: 5 }));
+  const cap = document.getElementById("caption");
+  const caption = (c) => { cap.querySelector(".t").textContent = c.title; cap.querySelector(".b").textContent = c.by; };
+  // ring v3's framing (v1's version B): circle-3 controls, card scale 62, crop 2000 square
+  const C3 = { spacing: 70, phaseOffset: 0, scaleDepth: 140, scaleMin: 50, depthAngle: -6, moveCarousel: 33.71, rotationFollow: 0, globalScale: 62 };
+  // drift 0.035 turns/s: a new card reaches the front about every 2 s (v3 was 0.02, about 4 s)
+  window.__ring = HFCarousel.mount(document.getElementById("stage"), { controls: C3, cards, fitBox: 1500, crop: { w: 2000, h: 2000, dy: 40 }, caption, drift: 0.035, target: "_top" });
+})();
+</script>
+</body>
+</html>
