@@ -153,7 +153,19 @@
 html:has(.sd-hero) { scroll-behavior: smooth }
 @media (prefers-reduced-motion: reduce) { html:has(.sd-hero) { scroll-behavior: auto } }
 .sd-hero { box-sizing: border-box; min-height: calc(100svh - var(--navbar-height, 4rem)); display: flex; align-items: center; justify-content: center; gap: clamp(32px, 6vw, 96px); max-width: 1160px; margin: 0 auto; padding: clamp(12px, 2vh, 24px) 20px clamp(64px, 13vh, 128px); color: var(--sd-slate) }
-.sd-hero img { display: block; height: min(56svh, 520px); width: auto; max-width: 38vw; object-fit: contain; mix-blend-mode: multiply }
+.sd-hero figure.sd-fig { margin: 0; display: grid; gap: 14px; justify-items: center }
+.sd-hero .sd-pics { position: relative }
+.sd-hero img { display: block; height: min(56svh, 520px); width: auto; max-width: 38vw; aspect-ratio: 4 / 5; object-fit: cover; mix-blend-mode: multiply }
+/* the crossfade: Ma Yuan (Tao Te Ching) and Sesshū (Faith in Mind), 2s still, 7s fade, each way; the caption names the text and fades with its picture */
+.sd-hero img.sd-pic-b { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; animation: sd-xb 18s ease-in-out infinite }
+.sd-hero .sd-fig figcaption { display: grid; justify-items: center }
+.sd-hero .sd-fig figcaption a { grid-area: 1 / 1; font-family: var(--sd-voice); font-weight: 300; font-size: 19px; color: var(--sd-ink2); text-decoration: none; transition: color .2s ease }
+.sd-hero .sd-fig figcaption a:hover { color: var(--sd-accent-ink) }
+.sd-hero .sd-cap-a { animation: sd-xa 18s ease-in-out infinite }
+.sd-hero .sd-cap-b { animation: sd-xb 18s ease-in-out infinite }
+@keyframes sd-xb { 0%, 11% { opacity: 0; visibility: hidden } 50%, 61% { opacity: 1; visibility: visible } 100% { opacity: 0; visibility: hidden } }
+@keyframes sd-xa { 0%, 11% { opacity: 1; visibility: visible } 50%, 61% { opacity: 0; visibility: hidden } 100% { opacity: 1; visibility: visible } }
+@media (prefers-reduced-motion: reduce) { .sd-hero img.sd-pic-b, .sd-hero .sd-cap-b { animation: none; opacity: 0; visibility: hidden } .sd-hero .sd-cap-a { animation: none } }
 .sd-hero > div { margin-top: -4vh }
 .sd-hero .sd-name { font-family: var(--sd-title); font-weight: 400; font-size: clamp(56px, 9vw, 132px); line-height: .95; margin: 0; color: var(--sd-slate) }
 .sd-hero .sd-tag { font-family: var(--sd-voice); font-weight: 300; font-size: clamp(22px, 2.8vw, 36px); line-height: 1.15; margin: 14px 0 0 }
@@ -161,12 +173,8 @@ html:has(.sd-hero) { scroll-behavior: smooth }
 .sd-hero .sd-cta { margin: clamp(28px, 5vh, 44px) 0 0 }
 .sd-hero .sd-cta a { display: inline-block; font-family: var(--sd-label); font-weight: 500; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--sd-bg); background: var(--sd-ink); text-decoration: none; border: 1px solid var(--sd-ink); border-radius: 4px; padding: 14px 28px; transition: background .2s ease, border-color .2s ease }
 .sd-hero .sd-cta a:hover { background: var(--sd-accent-ink); border-color: var(--sd-accent-ink) }
-.sd-hero .sd-begin { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--sd-label); font-size: 13px; color: var(--sd-muted) }
-.sd-hero .sd-begin span { margin-right: 4px }
-.sd-hero .sd-begin a { font-family: var(--sd-voice); font-weight: 400; font-size: 16px; color: var(--sd-ink); text-decoration: none; background: var(--sd-wash); border-radius: 3px; padding: 5px 11px; transition: background .2s ease, color .2s ease }
-.sd-hero .sd-begin a:hover { background: #ddd6cd; color: var(--sd-accent-ink) }
 #texts { scroll-margin-top: calc(var(--navbar-height, 4rem) + 24px) }
-@media (max-width: 700px) { .sd-hero { flex-direction: column; gap: 16px; text-align: center } .sd-hero > div { margin-top: 0 } .sd-hero img { height: auto; max-height: 36svh; max-width: 280px } .sd-hero .sd-cta { margin-top: 24px } .sd-hero .sd-begin { justify-content: center } }
+@media (max-width: 700px) { .sd-hero { flex-direction: column; gap: 16px; text-align: center } .sd-hero > div { margin-top: 0 } .sd-hero img { height: min(36svh, 350px); max-width: 280px } .sd-hero .sd-cta { margin-top: 24px } }
 .rs-home .rs-head .rs-wrap { grid-template-columns: minmax(0, 1fr) !important; max-width: 1120px !important; justify-content: stretch }
 .rs.rs-home[data-rs-theme="personal"] .rs-head .rs-head-text { grid-column: 1 !important; max-width: none; justify-items: center }
 .rs-home .rs-head .rs-kicker { display: none }
