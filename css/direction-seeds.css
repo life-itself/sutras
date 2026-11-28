@@ -175,7 +175,7 @@ html:has(.sd-hero) { scroll-behavior: smooth }
 .sd-hero .sd-cta a:hover { background: var(--sd-accent-ink); border-color: var(--sd-accent-ink) }
 /* the ring of texts (ring.html, in an iframe because .md pages don't run scripts): the section after the hero, just below the first screen */
 .sd-ring { display: grid; justify-items: center; padding: clamp(16px, 4vh, 48px) 20px 0 }
-.sd-ring iframe { display: block; border: 0; width: min(100%, 640px); aspect-ratio: 640 / 684; background: transparent; color-scheme: light }
+.sd-ring iframe { display: block; border: 0; width: min(100%, 640px); height: auto; min-height: 0; max-height: none; aspect-ratio: 640 / 684; background: transparent; color-scheme: light }
 #texts { scroll-margin-top: calc(var(--navbar-height, 4rem) + 24px) }
 @media (max-width: 700px) { .sd-hero { flex-direction: column; gap: 16px; text-align: center } .sd-hero > div { margin-top: 0 } .sd-hero img { height: min(36svh, 350px); max-width: 280px } .sd-hero .sd-cta { margin-top: 24px } }
 .rs-home .rs-head .rs-wrap { grid-template-columns: minmax(0, 1fr) !important; max-width: 1120px !important; justify-content: stretch }
