@@ -32,7 +32,7 @@ ul { margin: 0; padding-left: 1.1em; font-size: 17px; line-height: 1.5; max-widt
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Literata:opsz,wght@7..72,400&display=swap">
 <div class="wrap" id="w">
   <h1>Sutras · home hero · idea</h1>
-  <p class="lede">The hero picture slowly fades from Ma Yuan’s scholar on the path into Sesshū’s splashed-ink landscape, and back. Version 2: the change starts after two seconds and takes seven, so for most of the time the two inks are mixed.</p>
+  <p class="lede">The hero picture slowly fades from Ma Yuan’s scholar on the path into Sesshū’s splashed-ink landscape, and back. Version 3: the name of the text each painting belongs to sits under it and fades with it, as a link; the button reads “Browse the library”; “Or begin with” is gone. The change starts after two seconds and takes seven.</p>
   <div class="controls"><button id="p" type="button">Pause</button><button id="m" type="button" aria-pressed="false">Try “breathe”: no rest, 8s each way</button></div>
   <div class="row">
     <figure><div class="stage"><img src="mayuan-1440.jpg" alt="Home page hero with Ma Yuan's scholar on the path" width="2880" height="1800"><img src="sesshu-1440.jpg" alt="Home page hero with Sesshū's splashed-ink landscape" width="2880" height="1800"></div><figcaption>Desktop, 1440 × 900, rendered from the live CSS and fonts</figcaption></figure>
@@ -41,7 +41,9 @@ ul { margin: 0; padding-left: 1.1em; font-size: 17px; line-height: 1.5; max-widt
   <ul>
     <li>Both pictures are cropped to the same 4:5 portrait, so only the ink changes; the title, button and layout stay still.</li>
     <li>Pure CSS, no script: two stacked images, one fading. Readers who ask for reduced motion see Ma Yuan only.</li>
-    <li>It settles the Ma Yuan or Sesshū question by keeping both. It competes with the carousel for the same space, so it is one or the other.</li>
+    <li>The caption is the second way in: click the name to go to that text. Built for real, it would be a live link that changes with the picture.</li>
+    <li>It settles the Ma Yuan or Sesshū question by keeping both. The same could later run across all nine covers; two is enough for now.</li>
+    <li>Having both: the crossfade opens the page, and the HyperFrames ring sits lower, just above the full list of texts.</li>
   </ul>
 </div>
 <script>
