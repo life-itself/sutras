@@ -44,8 +44,10 @@
     const scaler = document.createElement("div");
     scaler.className = "hfc-scaler";
     root.appendChild(scaler);
+    // cards are sized in screen px (comp size x fit scale), not drawn at comp size and shrunk:
+    // 1500px layers scaled down by CSS crash or blank the ring in iOS Safari
+    const dims = o.cards.map((c) => { const k = o.fitBox / Math.max(c.w, c.h); return [c.w * k, c.h * k]; });
     const els = o.cards.map((c, i) => {
-      const k = o.fitBox / Math.max(c.w, c.h), w = c.w * k, h = c.h * k;
       const a = document.createElement("a");
       a.className = "hfc-card";
       a.href = c.href;
@@ -54,7 +56,6 @@
       a.draggable = false;
       a.dataset.i = i;
       a.setAttribute("aria-label", c.title + ", " + c.by);
-      a.style.cssText = `width:${w}px;height:${h}px;margin-left:${-w / 2}px;margin-top:${-h / 2}px`;
       const img = document.createElement("img");
       img.src = c.src;
       img.alt = "";
@@ -66,7 +67,7 @@
 
     let pos = 0, vel = reduced ? 0 : DRIFT, target = null;
     let hover = false, hoverCard = -1, focusCard = -1, front = -1, shown = -1;
-    let drag = null, suppressClick = false, scale = 1;
+    let drag = null, suppressClick = false, scale = 1, tx = 0, ty = 0;
 
     const cardPct = (i, p) => wrap01((i / n) * spc + (ctl.phaseOffset || 0) / 100 + ctl.moveCarousel / 100 + p);
     function render() {
@@ -74,7 +75,7 @@
       let b = 0;
       for (let i = 0; i < n; i++) {
         const p = poses[i];
-        els[i].style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) scale(${Math.max(p.scale, 0).toFixed(4)})`;
+        els[i].style.transform = `translate3d(${(tx + p.x * scale).toFixed(1)}px,${(ty + p.y * scale).toFixed(1)}px,0) scale(${Math.max(p.scale, 0).toFixed(4)})`;
         els[i].style.zIndex = String(10 + Math.round(p.depth * 1000));
         if (p.scale > poses[b].scale) b = i;
       }
@@ -93,7 +94,10 @@
       if (!W || !H) return;
       scale = Math.min(W / o.crop.w, H / o.crop.h);
       const ox = cx + (o.crop.dx || 0), oy = cy + (o.crop.dy || 0);
-      scaler.style.transform = `translate(${(W / 2 - ox * scale).toFixed(2)}px,${(H / 2 - oy * scale).toFixed(2)}px) scale(${scale.toFixed(5)})`;
+      tx = W / 2 - ox * scale; ty = H / 2 - oy * scale;
+      root.style.setProperty("--k", scale.toFixed(5)); // for shadows and outlines drawn in comp px
+      els.forEach((a, i) => { const w = dims[i][0] * scale, h = dims[i][1] * scale; Object.assign(a.style, { width: w.toFixed(1) + "px", height: h.toFixed(1) + "px", marginLeft: (-w / 2).toFixed(1) + "px", marginTop: (-h / 2).toFixed(1) + "px" }); });
+      render();
     }
     const pxPerTurn = () => 2 * Math.PI * RADIUS * scale; // screen px along the circle for one full turn
 
