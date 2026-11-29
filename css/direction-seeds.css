@@ -225,3 +225,14 @@ html:has(.sd-hero) { scroll-behavior: smooth }
 .rs[data-rs-theme="personal"] .rs-text ul.cr-list li p.cr-text { font-family: var(--sd-label); font-weight: 500; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sd-accent-ink); margin-bottom: 4px }
 .rs[data-rs-theme="personal"] .rs-text ul.cr-list li p.cr-text a { color: inherit; text-decoration: none }
 .rs[data-rs-theme="personal"] .rs-text ul.cr-list li p.cr-lic { color: var(--sd-muted); font-size: .84em; margin-top: 2px }
+
+/* ---- /changelog (Flowershow's built-in changelog page): the site's type and colours ---- */
+.changelog { color: var(--sd-ink) }
+.changelog .changelog-title { font-family: var(--sd-title); font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--sd-ink) }
+.changelog .changelog-entry-title { font-family: var(--sd-voice); font-weight: 300; color: var(--sd-slate); letter-spacing: 0 }
+.changelog .changelog-entry-date { font-family: var(--sd-label); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sd-muted) }
+.changelog .changelog-entry-body { font-family: var(--sd-text); font-weight: 300; color: var(--sd-ink2) }
+.changelog .changelog-entry-body strong { font-weight: 500; color: var(--sd-ink) }
+.changelog .changelog-entry-body a { color: var(--sd-accent-ink); text-decoration-color: var(--sd-hair); text-underline-offset: .2em }
+.changelog .changelog-entry-body img { box-shadow: 0 1px 3px rgba(60, 88, 107, .12), 0 16px 40px -24px rgba(60, 88, 107, .35) }
+.changelog .changelog-entry + .changelog-entry { border-top-color: var(--sd-rule) }

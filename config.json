@@ -36,6 +36,10 @@
             "href": "/about"
           },
           {
+            "name": "Updates",
+            "href": "/changelog"
+          },
+          {
             "name": "Source on GitHub",
             "href": "https://github.com/life-itself/sutras"
           },
