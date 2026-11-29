@@ -20,6 +20,10 @@
       {
         "name": "About",
         "href": "/about"
+      },
+      {
+        "name": "Updates",
+        "href": "/changelog"
       }
     ]
   },
